@@ -1,0 +1,18 @@
+# Tier D — 大 target 對照：Qwen3-14B Q4_K_M，有/無 draft，temp=0
+# draft 仍用 Qwen3-0.6B（同家族同 tokenizer，對任意 Qwen3 dense 尺寸皆相容）
+name: tier_d_large
+engine: llamacpp
+tasks: [code, translation_en_zh, creative_zh, json_extract]
+reps: 3
+warmup: 2
+
+configs:
+  - id: 14b-base-t0
+    model: qwen3-14b-q4km
+    spec_type: none
+    sampling: t0
+  - id: 14b-draft-t0
+    model: qwen3-14b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    sampling: t0

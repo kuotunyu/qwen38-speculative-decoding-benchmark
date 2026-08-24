@@ -1,0 +1,59 @@
+# Tier B — draft 長度掃描：n_max{2,4,8,16} × temp{0,0.8}，每任務前 5 個 prompt
+# n_max>=8 由 engines/llamacpp.py 自動加 --parallel n_max+8 繞過已知崩潰 bug
+# （見 docs/crash-nmax8-backtrace.log、SETUP.md）
+name: tier_b_draftlen
+engine: llamacpp
+tasks: [code, translation_en_zh, creative_zh, json_extract]
+prompt_limit: 5
+reps: 3
+warmup: 2
+
+configs:
+  - id: nmax2-t0
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 2
+    sampling: t0
+  - id: nmax2-t08
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 2
+    sampling: t08
+  - id: nmax4-t0
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 4
+    sampling: t0
+  - id: nmax4-t08
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 4
+    sampling: t08
+  - id: nmax8-t0
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 8
+    sampling: t0
+  - id: nmax8-t08
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 8
+    sampling: t08
+  - id: nmax16-t0
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 16
+    sampling: t0
+  - id: nmax16-t08
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 16
+    sampling: t08

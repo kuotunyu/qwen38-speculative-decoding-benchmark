@@ -1,0 +1,30 @@
+# Phase 1 smoke run：驗證管線與統計欄位，非正式數據
+#
+# 註：per-request "speculative.n_max" body 覆寫在目前 llama.cpp build（e3546c7）
+# 被原始碼 #if 0 停用（tools/server/server-schema.cpp:197），第一版 smoke 已用
+# draft-t0 vs draft-t0-nmax8（皆用 CLI 預設 n_max=3）證實此覆寫無效（draft_n 相同）。
+# 這裡改測正確作法：n_max 當 server 啟動旗標，不同值各自重啟 server。
+name: smoke
+engine: llamacpp
+tasks: [code]
+prompt_limit: 3
+reps: 2
+warmup: 2
+
+configs:
+  - id: base-t0
+    model: qwen3-8b-q4km
+    spec_type: none
+    sampling: t0
+  - id: draft-t0-nmax3               # CLI 預設值
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 3
+    sampling: t0
+  - id: draft-t0-nmax8               # CLI 覆寫，驗證真的能改變 draft_n
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 8                    # >=8 觸發已知崩潰 bug；引擎會自動加 --parallel 8 繞過
+    sampling: t0

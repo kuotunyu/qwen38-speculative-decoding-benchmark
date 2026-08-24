@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "qwen38_bridge": {
+      "bytes": 10723025,
+      "experiment": "qwen38_bridge",
+      "filename": "qwen38_bridge.jsonl",
+      "path": "results/qwen38/raw/qwen38_bridge.jsonl",
+      "runner_commit": "f18d5ed811f714dcd37415975c9279eef2bb00c5",
+      "sha256": "a7cc708ed602ba5abe93458833f91f4849611539fd8638aa7084156e22f53132",
+      "evidence_class": "sanitized_publication_copy",
+      "original_canonical": {
+        "bytes": 11020241,
+        "sha256": "40d22b6ec540c4014214e147b8a48617af43ec134dc3172a9c4bb847302c46b8",
+        "availability_note": "Original canonical bytes remain outside this public repository; the original hash is provenance metadata, not publicly recomputable."
+      }
+    },
+    "qwen38_context": {
+      "bytes": 684100,
+      "experiment": "qwen38_context",
+      "filename": "qwen38_context.jsonl",
+      "path": "results/qwen38/raw/qwen38_context.jsonl",
+      "runner_commit": "43a35ff442628f698aac82d82c21ca172692a3ea",
+      "sha256": "d79fe2a7aeddb41952a8edf074c72c48fa69942b238f9a9005b5dbe2a111c416",
+      "evidence_class": "sanitized_publication_copy",
+      "original_canonical": {
+        "bytes": 696436,
+        "sha256": "fdc1bb7c0eedd61f4bb434c29cb976d5980017332c5b21c2463b5a783487eb2a",
+        "availability_note": "Original canonical bytes remain outside this public repository; the original hash is provenance metadata, not publicly recomputable."
+      }
+    },
+    "qwen38_core": {
+      "bytes": 8280606,
+      "experiment": "qwen38_core",
+      "filename": "qwen38_core.jsonl",
+      "path": "results/qwen38/raw/qwen38_core.jsonl",
+      "runner_commit": "5d0cfd8ac4310c7828a089748305237b0f740237",
+      "sha256": "ed025612b901e44e2a2fbafc35ebf218a5c28ca7ab55cb417c3f9abba1db160b",
+      "evidence_class": "sanitized_publication_copy",
+      "original_canonical": {
+        "bytes": 8428638,
+        "sha256": "d51e2e28cca3205f6647e5ddf774834199fbf9d8280485491a7dba349182b2f8",
+        "availability_note": "Original canonical bytes remain outside this public repository; the original hash is provenance metadata, not publicly recomputable."
+      }
+    }
+  },
+  "publication_evidence": {
+    "evidence_class": "sanitized_publication_copy",
+    "source_git_sha": "5847ba95d93773e125c68554e3b5fa5d163d6b4a",
+    "source_git_tree": "fff44b2bcf257f2a055a4625c3499f5e4c13a692",
+    "path_substitution_rule": "local_home_prefix_v1"
+  }
+}

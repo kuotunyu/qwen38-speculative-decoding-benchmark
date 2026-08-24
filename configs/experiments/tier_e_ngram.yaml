@@ -1,0 +1,16 @@
+# Tier E — ngram 免 draft 對照：Qwen3-8B Q4_K_M，--spec-type ngram-mod（不需 draft 模型）
+name: tier_e_ngram
+engine: llamacpp
+tasks: [code, translation_en_zh, creative_zh, json_extract]
+reps: 3
+warmup: 2
+
+configs:
+  - id: ngram-t0
+    model: qwen3-8b-q4km
+    spec_type: ngram-mod
+    sampling: t0
+  - id: ngram-t08
+    model: qwen3-8b-q4km
+    spec_type: ngram-mod
+    sampling: t08

@@ -1,0 +1,17 @@
+# Tier C — 量化軸：Qwen3-8B Q8_0，有/無 draft，temp=0
+name: tier_c_quant
+engine: llamacpp
+tasks: [code, translation_en_zh, creative_zh, json_extract]
+reps: 3
+warmup: 2
+
+configs:
+  - id: q8-base-t0
+    model: qwen3-8b-q8
+    spec_type: none
+    sampling: t0
+  - id: q8-draft-t0
+    model: qwen3-8b-q8
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    sampling: t0

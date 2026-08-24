@@ -1,0 +1,18 @@
+# LM Studio 引擎 smoke run：驗證 lms CLI 重載、/no_think、統計欄位擷取
+name: smoke_lmstudio
+engine: lmstudio
+tasks: [code]
+prompt_limit: 3
+reps: 2
+warmup: 1
+
+configs:
+  - id: base-t0
+    model: qwen3-8b-q4km
+    spec_type: none
+    sampling: t0
+  - id: draft-t0
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    sampling: t0

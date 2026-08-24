@@ -1,0 +1,51 @@
+name: qwen38_bridge
+engine: llamacpp
+method_version: 2
+tasks: [code, translation_en_zh, creative_zh, json_extract]
+epochs: 3
+schedule_seed: 20260823
+restart_each_epoch: true
+
+configs:
+  - id: qwen3-8b-base-t0
+    model: qwen3-8b-q4km
+    spec_type: none
+    sampling: t0
+    server: &bridge_server_8k
+      ctx_size: 8192
+      n_gpu_layers: 999
+      parallel: 1
+      jinja: true
+      flash_attn: true
+      kv_cache_type: q8_0
+      fit: false
+      no_mmproj: true
+  - id: qwen3-8b-draft-t0
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 3
+    sampling: t0
+    server: *bridge_server_8k
+  - id: qwen3-8b-ngram-t0
+    model: qwen3-8b-q4km
+    spec_type: ngram-mod
+    sampling: t0
+    server: *bridge_server_8k
+  - id: qwen3-14b-base-t0
+    model: qwen3-14b-q4km
+    spec_type: none
+    sampling: t0
+    server: *bridge_server_8k
+  - id: qwen3-14b-draft-t0
+    model: qwen3-14b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    spec_n_max: 3
+    sampling: t0
+    server: *bridge_server_8k
+  - id: qwen3-14b-ngram-t0
+    model: qwen3-14b-q4km
+    spec_type: ngram-mod
+    sampling: t0
+    server: *bridge_server_8k

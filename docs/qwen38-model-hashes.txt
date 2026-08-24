@@ -1,0 +1,4 @@
+d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  /home/benchmark-user/models/specdec/Qwen3-8B-Q4_K_M.gguf
+500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0  /home/benchmark-user/models/specdec/Qwen3-14B-Q4_K_M.gguf
+9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031  /home/benchmark-user/models/specdec/Qwen3-0.6B-Q8_0.gguf
+e103abf9d914d1d7b2f2592f055f2759a71195c350a01c135f71aaae86bca52b  /home/benchmark-user/models/specdec-qwen38/Qwen3.8-27B-Q4_K_M.gguf

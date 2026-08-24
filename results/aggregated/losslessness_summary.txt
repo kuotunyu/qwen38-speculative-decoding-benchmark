@@ -1,0 +1,29 @@
+=== rep-to-rep determinism (同 config 重複呼叫是否逐位元相同) ===
+                              count      mean
+tier engine   config_id                      
+A    llamacpp base-t0            64  1.000000
+              draft-t0           64  1.000000
+     lmstudio base-t0            64  0.546875
+              draft-t0           64  0.531250
+B    llamacpp nmax16-t0          20  1.000000
+              nmax2-t0           20  1.000000
+              nmax4-t0           20  1.000000
+              nmax8-t0           20  1.000000
+C    llamacpp q8-base-t0         64  1.000000
+              q8-draft-t0        64  1.000000
+D    llamacpp 14b-base-t0        64  1.000000
+              14b-draft-t0       64  1.000000
+E    llamacpp ngram-t0           64  0.484375
+F    llamacpp llama-base-t0      64  1.000000
+              llama-draft-t0     64  1.000000
+
+=== cross-config match (拿掉 rep 雜訊後，跨 config 是否一致) ===
+               count      mean
+tier engine                   
+A    llamacpp     64  0.546875
+     lmstudio     64  0.562500
+B    llamacpp     20  0.400000
+C    llamacpp     64  0.531250
+D    llamacpp     64  0.546875
+E    llamacpp     64  1.000000
+F    llamacpp     64  0.546875

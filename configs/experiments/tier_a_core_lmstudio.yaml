@@ -1,0 +1,30 @@
+# Tier A 鏡像 — LM Studio 版：Qwen3-8B Q4_K_M，有/無 draft × temp{0, 0.8}
+# 對照 tier_a_core.yaml（llama.cpp 版）。引擎預設 draft 參數：
+# Max draft tokens=16 / Min=0 / probability=0.75（LM Studio 自己的預設，
+# 明顯不同於 llama.cpp 的 n_max=3——刻意保留兩邊「各自預設值」以符合
+# Tier A「引擎預設」的比較精神，見 PLAN.md）
+name: tier_a_core_lmstudio
+engine: lmstudio
+tasks: [code, translation_en_zh, creative_zh, json_extract]
+reps: 5
+warmup: 2
+
+configs:
+  - id: base-t0
+    model: qwen3-8b-q4km
+    spec_type: none
+    sampling: t0
+  - id: base-t08
+    model: qwen3-8b-q4km
+    spec_type: none
+    sampling: t08
+  - id: draft-t0
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    sampling: t0
+  - id: draft-t08
+    model: qwen3-8b-q4km
+    spec_type: draft-simple
+    draft_model: qwen3-06b-q8
+    sampling: t08

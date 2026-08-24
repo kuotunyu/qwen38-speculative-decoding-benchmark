@@ -1,0 +1,91 @@
+# 模型與引擎路徑設定
+# WSL 側路徑為 WSL 內絕對路徑；runner 在 Windows 上執行，經 wsl.exe 啟動 server
+
+wsl:
+  distro: "Ubuntu-bench"
+  llama_server_bin: "/home/benchmark-user/llm-bench/llama.cpp/build/bin/llama-server"
+  llama_cpp_commit: "e3546c7"          # 2026-07-11 build, GGML_CUDA=ON, arch 89
+  models_dir: "/home/benchmark-user/models/specdec"
+
+extension_runtime:
+  distro: "Ubuntu-bench"
+  llama_cpp_source: "/home/benchmark-user/llm-bench/llama.cpp-qwen38-b10588"
+  llama_server_bin: "/home/benchmark-user/llm-bench/llama.cpp-qwen38-b10588/build/bin/llama-server"
+  engine_commit: "70adb1b4cea5ee39f867792c78dc59320921eda7"
+  engine_tag: "b10588"
+  models_dir: "/home/benchmark-user/models/specdec"
+  runtime_manifest: "docs/qwen38-runtime-manifest.json"
+
+server:
+  host: "127.0.0.1"    # WSL2 localhostForwarding：Windows 端以 localhost 連入
+  port: 18080
+  ctx_size: 8192
+  n_gpu_layers: 999
+
+models:
+  qwen3-8b-q4km:
+    file: "Qwen3-8B-Q4_K_M.gguf"
+    hf: "Qwen/Qwen3-8B-GGUF"
+    sha256: "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    family: "qwen3"
+  qwen3-8b-q8:
+    file: "Qwen3-8B-Q8_0.gguf"
+    hf: "Qwen/Qwen3-8B-GGUF"
+    family: "qwen3"
+  qwen3-06b-q8:
+    file: "Qwen3-0.6B-Q8_0.gguf"
+    hf: "Qwen/Qwen3-0.6B-GGUF"
+    sha256: "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+    family: "qwen3"
+  qwen3-14b-q4km:                       # Phase 2 下載
+    file: "Qwen3-14B-Q4_K_M.gguf"
+    hf: "Qwen/Qwen3-14B-GGUF"
+    sha256: "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0"
+    family: "qwen3"
+  qwen38-27b-q4km-mtp:
+    repo: "bartowski/Qwen3.8-27B-GGUF"
+    revision: "f0eec4a4bb4975114a030d048952d83c0a53c034"
+    file: "Qwen3.8-27B-Q4_K_M.gguf"
+    models_dir: "/home/benchmark-user/models/specdec-qwen38"
+    size_bytes: 17772537440
+    sha256: "e103abf9d914d1d7b2f2592f055f2759a71195c350a01c135f71aaae86bca52b"
+    family: "qwen38"
+  llama31-8b-q4km:                      # Phase 2 下載
+    file: "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"
+    hf: "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF"
+    family: "llama3"
+  llama32-1b-q8:                        # Phase 2 下載
+    file: "Llama-3.2-1B-Instruct-Q8_0.gguf"
+    hf: "bartowski/Llama-3.2-1B-Instruct-GGUF"
+    family: "llama3"
+
+# 家族特殊處理
+family_args:
+  qwen3:
+    # 關閉 thinking mode（硬性：影響輸出長度與接受率動態）
+    extra_server_args: ["--chat-template-kwargs", "{\"enable_thinking\":false}", "--reasoning-budget", "0"]
+  qwen38:
+    # Qwen3.8 關閉 thinking；Jinja 由每個 extension config 顯式啟用。
+    extra_server_args: ["--chat-template-kwargs", "{\"enable_thinking\":false}"]
+  llama3:
+    # 固定 system prompt 由 tasks.yaml 提供（中和 template 日期注入）
+    extra_server_args: []
+
+lmstudio:
+  base_url: "http://127.0.0.1:1234"
+  # 統計走 /api/v0/chat/completions（非 streaming 一次回應同時含 usage.draft 統計與 stats.tokens_per_second；
+  # v1 完全沒有這些欄位）。app 需常駐執行、Developer > Local Server 已手動開啟（見 SETUP.md）。
+  api_path: "/api/v0/chat/completions"
+  lms_bin: "C:\\Users\\3Hml\\.lmstudio\\bin\\lms.exe"
+  app_version: "0.4.19"
+  runtime: "llama.cpp-win-x86_64-nvidia-cuda12-avx2@2.24.0"  # `lms runtime ls` 確認的目前選定引擎
+  parallel: 4
+  # LM Studio 內部模型識別碼（由 lms ls 確認，非我們的 config key）
+  model_keys:
+    qwen3-8b-q4km: "qwen3-8b"
+    qwen3-06b-q8: "qwen3-0.6b"
+  # Qwen3 關閉 thinking：實測 chat_template_kwargs 對 LM Studio 無效，
+  # 改用模型原生支援的 /no_think 附加在 system prompt 尾端（見 SETUP.md）
+  family_no_think_suffix:
+    qwen3: " /no_think"
+    llama3: ""

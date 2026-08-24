@@ -1,0 +1,31 @@
+# secrets
+.env
+
+# 個人面試筆記（保留本機，不屬於公開作品集；檔名本身就會暴露求職用途）
+INTERVIEW_PREP.md
+interview.md
+interview-notes.md
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# 模型檔不進 repo（路徑見 configs/models.yaml）
+*.gguf
+
+# 原始結果保留在 repo（jsonl 較小、可重現性重要）；若過大改上 HF
+# results/raw/ 保留
+
+# 雜項
+.DS_Store
+Thumbs.db
+*.log
+!docs/*.log
+
+# Codex 隔離工作區與 subagent-driven development 暫存資料
+.worktrees/
+.superpowers/

@@ -1,0 +1,52 @@
+name: qwen38_context
+engine: llamacpp
+method_version: 2
+tasks: [code, translation_en_zh, creative_zh, json_extract]
+prompt_limit: 1
+epochs: 3
+schedule_seed: 20260823
+restart_each_epoch: true
+
+configs:
+  - id: qwen38-16k-base-t0
+    model: qwen38-27b-q4km-mtp
+    spec_type: none
+    sampling: t0
+    context_target_tokens: 16384
+    server: &qwen38_server_16k
+      ctx_size: 16384
+      n_gpu_layers: 999
+      parallel: 1
+      jinja: true
+      flash_attn: true
+      kv_cache_type: q8_0
+      fit: false
+      no_mmproj: true
+  - id: qwen38-16k-mtp-t0
+    model: qwen38-27b-q4km-mtp
+    spec_type: draft-mtp
+    spec_n_max: 3
+    sampling: t0
+    context_target_tokens: 16384
+    server: *qwen38_server_16k
+  - id: qwen38-32k-base-t0
+    model: qwen38-27b-q4km-mtp
+    spec_type: none
+    sampling: t0
+    context_target_tokens: 32768
+    server: &qwen38_server_32k
+      ctx_size: 32768
+      n_gpu_layers: 999
+      parallel: 1
+      jinja: true
+      flash_attn: true
+      kv_cache_type: q8_0
+      fit: false
+      no_mmproj: true
+  - id: qwen38-32k-mtp-t0
+    model: qwen38-27b-q4km-mtp
+    spec_type: draft-mtp
+    spec_n_max: 3
+    sampling: t0
+    context_target_tokens: 32768
+    server: *qwen38_server_32k

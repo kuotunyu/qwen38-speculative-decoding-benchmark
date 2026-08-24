@@ -1,0 +1,60 @@
+llama.cpp e3546c7 (2026-07-11), llama-server -m Qwen3-8B-Q4_K_M.gguf --spec-type draft-simple
+-md Qwen3-0.6B-Q8_0.gguf --spec-draft-ngl 999 --spec-draft-n-max 8 -ngl 999 -c 8192
+--chat-template-kwargs '{"enable_thinking":false}' --reasoning-budget 0
+
+Server starts and reports healthy (/health -> 200), then crashes on the FIRST chat request
+(even a trivial "Say OK." with max_tokens=16, temperature=0):
+
+1.30.241.574 I slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
+1.30.241.643 I slot launch_slot_: id  3 | task 0 | processing task, is_child = 0
+/home/benchmark-user/llm-bench/llama.cpp/src/llama-context.cpp:2201: GGML_ASSERT(n_outputs_max <= cparams.n_outputs_max) failed
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libggml-base.so.0(+0x1c1cb)[0x7a8f511421cb]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libggml-base.so.0(ggml_print_backtrace+0x21c)[0x7a8f5114264c]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libggml-base.so.0(ggml_abort+0x15b)[0x7a8f5114282b]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libllama.so.0(+0xf2756)[0x7a8f500f2756]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libllama.so.0(_ZN13llama_context6decodeERK11llama_batch+0x310)[0x7a8f500f6860]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libllama.so.0(llama_decode+0xf)[0x7a8f500f856f]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libllama-common.so.0(_ZN36common_speculative_impl_draft_simple7processERK11llama_batch+0x3a)[0x7a8f506d6cca]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libllama-common.so.0(_Z26common_speculative_processP18common_speculativeRK11llama_batch+0x38)[0x7a8f506d05f8]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libllama-server-impl.so(_ZN19server_context_impl6decodeERiiR11llama_batch+0x58d)[0x7a8f513a4d9d]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libllama-server-impl.so(_ZN19server_context_impl12update_slotsEv+0x330)[0x7a8f513a6a20]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libllama-server-impl.so(_ZN12server_queue10start_loopEl+0x221)[0x7a8f5134fbb1]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libllama-server-impl.so(_Z12llama_serverR13common_paramsiPPc+0x340e)[0x7a8f512f187e]
+/home/benchmark-user/llm-bench/llama.cpp/build/bin/libllama-server-impl.so(_Z12llama_serveriPPc+0xf9f)[0x7a8f512f39af]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca)[0x7a8f50a2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x7a8f50a2a28b]
+./build/bin/llama-server(+0x12a5)[0x5ad4487462a5]
+
+--- Root cause ---
+
+common/speculative.cpp:2224, common_base_params_to_speculative():
+
+    result.n_outputs_max = params.n_parallel;
+
+The DRAFT context's n_outputs_max is hardcoded to --parallel (default 4), completely
+independent of --spec-draft-n-max. When the draft-simple round needs to request logits
+for more output positions than the draft context's n_outputs_max ceiling allows, the
+context-level GGML_ASSERT at src/llama-context.cpp:2201 aborts the whole process.
+
+Binary-search confirmed the practical boundary on this build/model pair:
+  --spec-draft-n-max <= 7   -> stable with default --parallel 4
+  --spec-draft-n-max == 8   -> reliably crashes with default --parallel 4
+  --spec-draft-n-max == 8, --parallel 8   -> worked once, then crashed once (flaky,
+                                             right at the boundary)
+  --spec-draft-n-max == 8, --parallel 16  -> stable (tested twice)
+  --spec-draft-n-max == 16, --parallel 16 -> stable (tested once)
+
+The exact boundary formula was not fully characterized (it is not simply n_max+1, since
+n_max=7 with parallel=4 -> ceiling 4 also "should" fail by that naive reading but does
+not — the local n_outputs_max requested per decode() call is data/batch-dependent, not
+a static function of n_max alone). Workaround adopted: when spec_draft_n_max >= 8, pass
+--parallel (n_max + 8) as a generous safety margin (see scripts/engines/llamacpp.py).
+VRAM cost of the larger --parallel is negligible here because kv_unified=true (no
+per-slot KV cache multiplication).
+
+This is almost certainly a genuine upstream limitation/bug in this fast-moving part of
+llama.cpp (the request-body override for the same parameters is separately disabled via
+an explicit `#if 0` in tools/server/server-schema.cpp with a "to keep things simple, we
+disable speculative parameter adjustments for now" comment) — i.e. per-request/CLI
+flexibility for speculative decoding parameters is still actively being worked on
+upstream as of this build (e3546c7, 2026-07-11).

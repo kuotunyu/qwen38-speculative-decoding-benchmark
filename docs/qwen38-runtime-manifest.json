@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-08-23T08:58:24.0044888Z",
+  "wsl_distro": "Ubuntu-bench",
+  "engine_repository": "https://github.com/ggml-org/llama.cpp.git",
+  "engine_source_path": "/home/benchmark-user/llm-bench/llama.cpp-qwen38-b10588",
+  "engine_commit": "70adb1b4cea5ee39f867792c78dc59320921eda7",
+  "engine_tag": "b10588",
+  "engine_version": "0.2.0-dev (build 10588, commit 70adb1b4c)",
+  "binary_path": "/home/benchmark-user/llm-bench/llama.cpp-qwen38-b10588/build/bin/llama-server",
+  "binary_size_bytes": 17920,
+  "binary_sha256": "6fa8ce1468149395e53ce46132b5fb3c6a4a632937b1abb9667e59e753a5312b",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "driver_version": "591.86",
+  "cuda_compatibility": "13.1",
+  "wsl_cuda_toolkit_version": "13.1.115",
+  "windows_cuda_toolkit_version": "12.0.140",
+  "build_flags": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DGGML_CUDA=ON",
+    "-DCMAKE_CUDA_ARCHITECTURES=89"
+  ],
+  "models": {
+    "qwen3-8b-q4km": {
+      "repository": "Qwen/Qwen3-8B-GGUF",
+      "path": "/home/benchmark-user/models/specdec/Qwen3-8B-Q4_K_M.gguf",
+      "size_bytes": 5027783488,
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    },
+    "qwen3-14b-q4km": {
+      "repository": "Qwen/Qwen3-14B-GGUF",
+      "path": "/home/benchmark-user/models/specdec/Qwen3-14B-Q4_K_M.gguf",
+      "size_bytes": 9001752960,
+      "sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0"
+    },
+    "qwen3-06b-q8": {
+      "repository": "Qwen/Qwen3-0.6B-GGUF",
+      "path": "/home/benchmark-user/models/specdec/Qwen3-0.6B-Q8_0.gguf",
+      "size_bytes": 639446688,
+      "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+    },
+    "qwen38-27b-q4km-mtp": {
+      "repository": "bartowski/Qwen3.8-27B-GGUF",
+      "revision": "f0eec4a4bb4975114a030d048952d83c0a53c034",
+      "path": "/home/benchmark-user/models/specdec-qwen38/Qwen3.8-27B-Q4_K_M.gguf",
+      "size_bytes": 17772537440,
+      "sha256": "e103abf9d914d1d7b2f2592f055f2759a71195c350a01c135f71aaae86bca52b"
+    }
+  }
+}

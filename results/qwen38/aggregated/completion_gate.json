@@ -1,0 +1,193 @@
+{
+  "checks": {
+    "all_draft_model_and_mtp_rows_have_nonzero_counters": true,
+    "all_expected_json_extract_outputs_valid": true,
+    "all_expected_outputs_nonempty": true,
+    "all_expected_python_outputs_syntax_valid": true,
+    "all_expected_quality_rows_present": true,
+    "all_expected_request_cells_have_one_usable_success": true,
+    "all_ngram_configs_have_pooled_draft_activity": true,
+    "all_ngram_rows_have_explicit_valid_counters": true,
+    "all_required_candidate_baseline_comparisons_present": true,
+    "ngram_has_overall_pooled_draft_activity": true,
+    "no_duplicate_usable_success_cells": true,
+    "no_formal_failure_records": true,
+    "raw_records_present": true
+  },
+  "expected_javascript_code_count": 162,
+  "expected_json_extract_count": 444,
+  "expected_paired_comparison_count": 8,
+  "expected_python_code_count": 282,
+  "expected_request_count": 1776,
+  "failing_conditions": [],
+  "failure_record_count": 0,
+  "input_inventory": {
+    "canonical_source_manifest": "configs/qwen38_canonical_sources.json",
+    "canonical_sources_verified": true,
+    "diagnostic_failure_count": 6,
+    "diagnostic_record_count": 1492,
+    "excluded_diagnostic_source_files": [
+      "qwen38_bridge_attempt-failed-20260823T124408Z.jsonl",
+      "qwen38_core_attempt-failed-20260823T095700Z.jsonl",
+      "qwen38_smoke.jsonl"
+    ],
+    "formal_source_files": [
+      "qwen38_core.jsonl",
+      "qwen38_bridge.jsonl",
+      "qwen38_context.jsonl"
+    ],
+    "normalized_ngram_zero_counter_record_count": 147
+  },
+  "invalid_or_duplicate_success_cell_count": 0,
+  "javascript_code_unverified_count": 162,
+  "observed_direct_valid_json_count": 417,
+  "observed_fenced_valid_json_count": 27,
+  "observed_paired_comparison_count": 8,
+  "observed_python_syntax_valid_count": 282,
+  "observed_success_cell_count": 1776,
+  "observed_usable_success_count": 1776,
+  "observed_valid_json_count": 444,
+  "passed": true,
+  "raw_record_count": 1776,
+  "speculation_counters": {
+    "checks": {
+      "all_draft_model_and_mtp_rows_have_nonzero_counters": true,
+      "all_ngram_configs_have_pooled_draft_activity": true,
+      "all_ngram_rows_have_explicit_valid_counters": true,
+      "ngram_has_overall_pooled_draft_activity": true
+    },
+    "ngram_accepted_sum": 9906.0,
+    "ngram_active_config_count": 3,
+    "ngram_active_record_count": 114,
+    "ngram_config_count": 3,
+    "ngram_drafted_sum": 14016.0,
+    "ngram_record_count": 576,
+    "ngram_task_activity": [
+      {
+        "acceptance_pooled": 0.7122395833333334,
+        "accepted_sum": 3282.0,
+        "active_record_count": 36,
+        "config_id": "qwen3-14b-ngram-t0",
+        "drafted_sum": 4608.0,
+        "experiment": "qwen38_bridge",
+        "record_count": 48,
+        "task": "code"
+      },
+      {
+        "acceptance_pooled": null,
+        "accepted_sum": 0.0,
+        "active_record_count": 0,
+        "config_id": "qwen3-14b-ngram-t0",
+        "drafted_sum": 0.0,
+        "experiment": "qwen38_bridge",
+        "record_count": 48,
+        "task": "creative_zh"
+      },
+      {
+        "acceptance_pooled": null,
+        "accepted_sum": 0.0,
+        "active_record_count": 0,
+        "config_id": "qwen3-14b-ngram-t0",
+        "drafted_sum": 0.0,
+        "experiment": "qwen38_bridge",
+        "record_count": 48,
+        "task": "json_extract"
+      },
+      {
+        "acceptance_pooled": null,
+        "accepted_sum": 0.0,
+        "active_record_count": 0,
+        "config_id": "qwen3-14b-ngram-t0",
+        "drafted_sum": 0.0,
+        "experiment": "qwen38_bridge",
+        "record_count": 48,
+        "task": "translation_en_zh"
+      },
+      {
+        "acceptance_pooled": 0.71171875,
+        "accepted_sum": 2733.0,
+        "active_record_count": 30,
+        "config_id": "qwen3-8b-ngram-t0",
+        "drafted_sum": 3840.0,
+        "experiment": "qwen38_bridge",
+        "record_count": 48,
+        "task": "code"
+      },
+      {
+        "acceptance_pooled": 0.109375,
+        "accepted_sum": 21.0,
+        "active_record_count": 3,
+        "config_id": "qwen3-8b-ngram-t0",
+        "drafted_sum": 192.0,
+        "experiment": "qwen38_bridge",
+        "record_count": 48,
+        "task": "creative_zh"
+      },
+      {
+        "acceptance_pooled": null,
+        "accepted_sum": 0.0,
+        "active_record_count": 0,
+        "config_id": "qwen3-8b-ngram-t0",
+        "drafted_sum": 0.0,
+        "experiment": "qwen38_bridge",
+        "record_count": 48,
+        "task": "json_extract"
+      },
+      {
+        "acceptance_pooled": null,
+        "accepted_sum": 0.0,
+        "active_record_count": 0,
+        "config_id": "qwen3-8b-ngram-t0",
+        "drafted_sum": 0.0,
+        "experiment": "qwen38_bridge",
+        "record_count": 48,
+        "task": "translation_en_zh"
+      },
+      {
+        "acceptance_pooled": 0.7465277777777778,
+        "accepted_sum": 3870.0,
+        "active_record_count": 42,
+        "config_id": "qwen38-ngram-t0",
+        "drafted_sum": 5184.0,
+        "experiment": "qwen38_core",
+        "record_count": 48,
+        "task": "code"
+      },
+      {
+        "acceptance_pooled": null,
+        "accepted_sum": 0.0,
+        "active_record_count": 0,
+        "config_id": "qwen38-ngram-t0",
+        "drafted_sum": 0.0,
+        "experiment": "qwen38_core",
+        "record_count": 48,
+        "task": "creative_zh"
+      },
+      {
+        "acceptance_pooled": 0.0,
+        "accepted_sum": 0.0,
+        "active_record_count": 3,
+        "config_id": "qwen38-ngram-t0",
+        "drafted_sum": 192.0,
+        "experiment": "qwen38_core",
+        "record_count": 48,
+        "task": "json_extract"
+      },
+      {
+        "acceptance_pooled": null,
+        "accepted_sum": 0.0,
+        "active_record_count": 0,
+        "config_id": "qwen38-ngram-t0",
+        "drafted_sum": 0.0,
+        "experiment": "qwen38_core",
+        "record_count": 48,
+        "task": "translation_en_zh"
+      }
+    ],
+    "ngram_valid_record_count": 576,
+    "strict_record_count": 600,
+    "strict_valid_record_count": 600
+  },
+  "successful_record_count": 1776,
+  "usable_successful_record_count": 1776
+}

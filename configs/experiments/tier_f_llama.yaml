@@ -1,0 +1,20 @@
+# Tier F — Llama 家族對照：Llama-3.1-8B Q4_K_M + Llama-3.2-1B draft，temp=0
+# 注意：Llama chat template 會自動注入當天日期（"Cutting Knowledge Date.../Today Date..."），
+# 這是 template 結構本身的行為，不是我們 system prompt 內容能中和的；只要這個 tier
+# 在同一天內跑完，同批次內的 prompt 渲染結果就是一致的（見 PLAN.md 已驗證事實 #5）。
+name: tier_f_llama
+engine: llamacpp
+tasks: [code, translation_en_zh, creative_zh, json_extract]
+reps: 3
+warmup: 2
+
+configs:
+  - id: llama-base-t0
+    model: llama31-8b-q4km
+    spec_type: none
+    sampling: t0
+  - id: llama-draft-t0
+    model: llama31-8b-q4km
+    spec_type: draft-simple
+    draft_model: llama32-1b-q8
+    sampling: t0

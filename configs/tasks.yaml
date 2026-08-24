@@ -1,0 +1,28 @@
+# 任務定義：所有引擎/所有實驗共用（凍結後不再改動）
+# system prompt 全任務固定同一句：確保跨任務差異只來自 user prompt 本身
+system_prompt: "You are a helpful assistant."
+
+tasks:
+  code:
+    prompts_file: "prompts/code/prompts.jsonl"
+    max_tokens: 256
+  translation_en_zh:
+    prompts_file: "prompts/translation_en_zh/prompts.jsonl"
+    max_tokens: 256
+  creative_zh:
+    prompts_file: "prompts/creative_zh/prompts.jsonl"
+    max_tokens: 512
+  json_extract:
+    prompts_file: "prompts/json_extract/prompts.jsonl"
+    max_tokens: 256
+
+# sampling 設定（兩引擎一致；seed = seed_base + rep）
+sampling:
+  t0:
+    temperature: 0.0
+  t08:
+    temperature: 0.8
+    top_k: 20
+    top_p: 0.95
+    min_p: 0.0
+seed_base: 1000
