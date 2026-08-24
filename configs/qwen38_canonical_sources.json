@@ -46,8 +46,8 @@
   },
   "publication_evidence": {
     "evidence_class": "sanitized_publication_copy",
-    "source_git_sha": "5847ba95d93773e125c68554e3b5fa5d163d6b4a",
-    "source_git_tree": "fff44b2bcf257f2a055a4625c3499f5e4c13a692",
+    "source_git_sha": "768b087ca7126e9897ca2437fb4bc175a34e7a42",
+    "source_git_tree": "937d15ab06b554b0d7342133cc917a2d16725b71",
     "path_substitution_rule": "local_home_prefix_v1"
   }
 }

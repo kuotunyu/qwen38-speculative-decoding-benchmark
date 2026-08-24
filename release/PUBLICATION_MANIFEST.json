@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-08-24T05:19:59Z",
+  "generated_at": "2026-08-24T06:15:00Z",
   "source": {
-    "git_sha": "5847ba95d93773e125c68554e3b5fa5d163d6b4a",
-    "git_tree": "fff44b2bcf257f2a055a4625c3499f5e4c13a692"
+    "git_sha": "768b087ca7126e9897ca2437fb4bc175a34e7a42",
+    "git_tree": "937d15ab06b554b0d7342133cc917a2d16725b71"
   },
   "manifest_scope": "Every repository file except .git, caches, virtual environments, and this self-referential manifest.",
   "files": {
@@ -77,7 +77,7 @@
     },
     "configs/qwen38_canonical_sources.json": {
       "bytes": 2433,
-      "sha256": "f0c61c8140ee30de942cecc95afbdf0c040e6dde89ed67b1abddca982087d1e7"
+      "sha256": "f5abeca8fd81cc48690db1604b41ded35943e5b53fdcb798a1edfb951034e59a"
     },
     "configs/tasks.yaml": {
       "bytes": 770,
@@ -200,8 +200,8 @@
       "sha256": "4f67d25dc4b2d145b1ae3f03a248c2578c1e0ec79442d3c902a2a3ee1b6a4dbd"
     },
     "release/TRANSFORMATION_MANIFEST.json": {
-      "bytes": 43499,
-      "sha256": "c0ca62d117c72c6e6584d0303c999fa3a70f7b15845c0698260ce9e01e0f3712"
+      "bytes": 43785,
+      "sha256": "dc1242b36edd387b927272163b30ca95c28f341c4df137161c89049d5c46a5ab"
     },
     "results/aggregated/by_config_task.csv": {
       "bytes": 17179,
@@ -428,8 +428,8 @@
       "sha256": "1d2f4aa5c97a75cc42b3ba7e647ff728b02c3b93da88a2d655069a776562d7e8"
     },
     "tests/test_qwen38_acquisition.py": {
-      "bytes": 4249,
-      "sha256": "b8197f3b6bfdd0010a6b4c489d0bbde66c8ebb755a971d2c882e44dc9af082e7"
+      "bytes": 8375,
+      "sha256": "8483322cb20797c1becbcd9512d051ac99ca6461d0a092d8bf6e39e4259955c3"
     },
     "tests/test_vram_monitor.py": {
       "bytes": 1413,
@@ -444,6 +444,6 @@
       "sha256": "25de14c03d8194f98db78196a6c6017c40f3799047eca73d8c857646d4cf059d"
     }
   },
-  "aggregate_content_digest": "d2e2554b5116a4ecfa34d6efe0ec0ad8d3b7a01d84be17d61a2f32bd13fabfbb",
-  "aggregate_manifest_digest": "c7fbbee1ef6964261e6691e81bc7cac6e54d42bc97afe6b6d53a9af8b26d17da"
+  "aggregate_content_digest": "dddb764b05b34b33695a19be170140011a3df149dbc3d4ec7b25c22b03cb5fac",
+  "aggregate_manifest_digest": "8d08c05c28b9755dd692679547273e1d53c8bb84d042e7d700e2187e9ce35b4c"
 }
