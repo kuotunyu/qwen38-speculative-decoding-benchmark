@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "evidence_version": "qwen38-method-v2-publication-v1",
+  "source_git_sha": "5847ba95d93773e125c68554e3b5fa5d163d6b4a",
+  "allowed_categories": [
+    "raw-verified",
+    "recomputed aggregate",
+    "historical legacy",
+    "operational inference",
+    "limitation",
+    "unsupported"
+  ],
+  "claims": [
+    {
+      "id": "formal-gate",
+      "category": "recomputed aggregate",
+      "claim": "The Method-v2 formal schedule passes 1,776 of 1,776 expected request cells.",
+      "status": "supported",
+      "evidence": [
+        "configs/qwen38_canonical_sources.json",
+        "results/qwen38/aggregated/completion_gate.json"
+      ]
+    },
+    {
+      "id": "mtp-code-speedup",
+      "category": "recomputed aggregate",
+      "claim": "At 8K, native MTP has a 2.727x paired median decode-throughput speedup on code.",
+      "status": "supported",
+      "evidence": ["results/qwen38/aggregated/paired_speedups.csv"]
+    },
+    {
+      "id": "mtp-json-speedup",
+      "category": "recomputed aggregate",
+      "claim": "At 8K, native MTP has a 2.709x paired median decode-throughput speedup on JSON extraction.",
+      "status": "supported",
+      "evidence": ["results/qwen38/aggregated/paired_speedups.csv"]
+    },
+    {
+      "id": "mtp-creative-speedup",
+      "category": "recomputed aggregate",
+      "claim": "At 8K, native MTP has a 1.447x paired median decode-throughput speedup on Traditional Chinese creative writing.",
+      "status": "supported",
+      "evidence": ["results/qwen38/aggregated/paired_speedups.csv"]
+    },
+    {
+      "id": "mtp-translation-speedup",
+      "category": "recomputed aggregate",
+      "claim": "At 8K, native MTP has a 1.721x paired median decode-throughput speedup on English-to-Traditional-Chinese translation.",
+      "status": "supported",
+      "evidence": ["results/qwen38/aggregated/paired_speedups.csv"]
+    },
+    {
+      "id": "mtp-vram-delta",
+      "category": "recomputed aggregate",
+      "claim": "Native MTP used about 860 MiB more loaded VRAM than the Qwen3.8 8K baseline by task medians.",
+      "status": "supported",
+      "evidence": ["results/qwen38/aggregated/by_config_task.csv"]
+    },
+    {
+      "id": "raw-provenance",
+      "category": "raw-verified",
+      "claim": "Formal public JSONL preserves row order and all non-path measurement/provenance values under the publication sanitizer.",
+      "status": "supported",
+      "evidence": [
+        "release/TRANSFORMATION_MANIFEST.json",
+        "scripts/build_publication_copy.py"
+      ]
+    },
+    {
+      "id": "native-mtp-artifact",
+      "category": "raw-verified",
+      "claim": "The measured Qwen3.8 configuration uses native MTP from one target GGUF and no independent draft-model artifact.",
+      "status": "supported",
+      "evidence": [
+        "configs/models.yaml",
+        "configs/experiments/qwen38_core.yaml",
+        "results/qwen38/raw/qwen38_core.jsonl"
+      ]
+    },
+    {
+      "id": "ngram-content-dependence",
+      "category": "recomputed aggregate",
+      "claim": "N-gram proposal activity is content-dependent and legitimate 0/0 task/config results occur.",
+      "status": "supported",
+      "evidence": [
+        "results/qwen38/aggregated/completion_gate.json",
+        "results/qwen38/aggregated/paired_speedups.csv"
+      ]
+    },
+    {
+      "id": "context-feasibility",
+      "category": "operational inference",
+      "claim": "16K and 32K completed on the measured 24 GB card under the pinned full-GPU-intended launch configuration.",
+      "status": "supported-with-limitation",
+      "evidence": [
+        "configs/experiments/qwen38_context.yaml",
+        "results/qwen38/raw/qwen38_context.jsonl"
+      ]
+    },
+    {
+      "id": "per-layer-residency",
+      "category": "limitation",
+      "claim": "Per-layer full GPU residency is not directly attested because startup offload lines were not retained.",
+      "status": "required-qualification",
+      "evidence": ["QWEN38_REPORT.md"]
+    },
+    {
+      "id": "context-generalization",
+      "category": "limitation",
+      "claim": "The 16K/32K measurements use one constructed prompt per task and are feasibility evidence, not robust task-level confidence intervals.",
+      "status": "required-qualification",
+      "evidence": ["configs/experiments/qwen38_context.yaml"]
+    },
+    {
+      "id": "structural-quality-boundary",
+      "category": "limitation",
+      "claim": "Non-empty, JSON-structure, and Python-syntax checks do not prove semantic, factual, translation, or functional correctness; JavaScript syntax remains unverified.",
+      "status": "required-qualification",
+      "evidence": ["results/qwen38/aggregated/completion_gate.json"]
+    },
+    {
+      "id": "legacy-tier-reference",
+      "category": "historical legacy",
+      "claim": "Tier A-F results are historical references and are not pooled with Method-v2 Qwen3.8/bridge measurements.",
+      "status": "supported-with-separation",
+      "evidence": ["EVAL_REPORT.md", "QWEN38_REPORT.md"]
+    },
+    {
+      "id": "hardware-generalization",
+      "category": "unsupported",
+      "claim": "The measured speedups generalize to other GPUs, engines, quantizations, or software versions.",
+      "status": "forbidden"
+    },
+    {
+      "id": "semantic-correctness",
+      "category": "unsupported",
+      "claim": "The benchmark establishes semantic or functional output correctness.",
+      "status": "forbidden"
+    },
+    {
+      "id": "weights-in-repository",
+      "category": "unsupported",
+      "claim": "Model weights or the measured llama.cpp binary are published in this repository.",
+      "status": "forbidden"
+    }
+  ]
+}
