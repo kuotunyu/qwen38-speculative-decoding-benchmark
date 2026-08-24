@@ -1,0 +1,58 @@
+name: CPU evidence verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ${{ matrix.os }} / Python 3.10
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out evidence tree
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install pinned uv
+        run: python -m pip install uv==0.11.18
+
+      - name: Install locked analysis and development environment
+        run: uv sync --locked --extra analysis --extra dev
+
+      - name: Run full tests
+        run: uv run python -m pytest -p no:cacheprovider -q
+
+      - name: Run Ruff
+        run: uv run ruff check .
+
+      - name: Compile and import publication modules
+        run: |
+          uv run python -m compileall -q scripts tests
+          uv run python -c "import scripts.analyze_extension; import scripts.run_extension; import scripts.verify_publication"
+
+      - name: Verify transformation and complete file manifests
+        run: |
+          uv run python scripts/build_publication_copy.py verify-transformation --repo .
+          uv run python scripts/build_publication_copy.py verify-publication --repo .
+
+      - name: Run privacy, size, license, claim, and JSONL audit
+        run: uv run python scripts/verify_publication.py
+
+      - name: Recompute Method-v2 aggregates and completion gate
+        run: |
+          uv run python scripts/analyze_extension.py
+          git diff --exit-code -- results/qwen38/aggregated
