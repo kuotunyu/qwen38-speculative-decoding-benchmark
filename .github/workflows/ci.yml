@@ -2,6 +2,8 @@ name: CPU evidence verification
 
 on:
   push:
+    branches: [main]
+    tags: ['**']
   pull_request:
   workflow_dispatch:
 
