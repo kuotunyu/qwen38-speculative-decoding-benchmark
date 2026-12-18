@@ -13,7 +13,7 @@
     },
     ".github/workflows/ci.yml": {
       "bytes": 1751,
-      "sha256": "c9fdb7b7f96fc3b4efca7db4ce0a79675daaca53c32980f397c8fd60c8e3cedf"
+      "sha256": "ea31b39b38f0182cf711b23bb8ad6de485f272169be47d82d8f6689dd0115424"
     },
     ".gitignore": {
       "bytes": 562,
@@ -444,6 +444,6 @@
       "sha256": "25de14c03d8194f98db78196a6c6017c40f3799047eca73d8c857646d4cf059d"
     }
   },
-  "aggregate_content_digest": "75c7de3cf68003c76b6b4baa73b9d566c17aa43265c505dc914a2faa36edc6c4",
-  "aggregate_manifest_digest": "94ec7362638459e802bc717a71013563388b17ed37cbaf1c8add0c87c18d87f8"
+  "aggregate_content_digest": "476340ff9ac20be578e3bba7802da3ef963323052832cdae6a7655aa8e49a587",
+  "aggregate_manifest_digest": "b7f3cd39b1d2cff4f11274986eae33965db378004dac96d8103772b7e4f83240"
 }
