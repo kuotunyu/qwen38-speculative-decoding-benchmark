@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   verify:
-    name: ${{ matrix.os }} / Python 3.10
+    name: ${{ matrix.os }} / Python 3.11
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -27,10 +27,10 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: "3.10"
+          python-version: "3.11"
 
       - name: Install pinned uv
-        run: python -m pip install uv==0.11.18
+        run: python -m pip install uv==0.13.4
 
       - name: Install locked analysis and development environment
         run: uv sync --locked --extra analysis --extra dev

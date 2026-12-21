@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-08-24T06:15:00Z",
+  "generated_at": "2026-12-20T17:50:38Z",
   "source": {
     "git_sha": "768b087ca7126e9897ca2437fb4bc175a34e7a42",
     "git_tree": "937d15ab06b554b0d7342133cc917a2d16725b71"
@@ -12,8 +12,8 @@
       "sha256": "7ce4f699ac931d1f6e41a2c3aabb5f6dd77348c5e089e770ed021b0b005d291d"
     },
     ".github/workflows/ci.yml": {
-      "bytes": 1751,
-      "sha256": "ea31b39b38f0182cf711b23bb8ad6de485f272169be47d82d8f6689dd0115424"
+      "bytes": 1750,
+      "sha256": "b4539b2c4275b494c11cec01637c0fb4e2601607e542287a329d3491bc6d0426"
     },
     ".gitignore": {
       "bytes": 562,
@@ -173,7 +173,7 @@
     },
     "pyproject.toml": {
       "bytes": 598,
-      "sha256": "56e2f6809362ed7264b0f2c8ab89f0c6b8990493c89472a33fcae82a74fa65b4"
+      "sha256": "0e0ae426eb63053c27d5ad3803b1d126c6a6f4f1e7fe29b616259d12e0edeb5f"
     },
     "QWEN38_REPORT.md": {
       "bytes": 18358,
@@ -181,7 +181,7 @@
     },
     "README.md": {
       "bytes": 6476,
-      "sha256": "796a2d25a8c6b6bc00f1ade1a14bfb39aab8e15ecebec6ac76c294c28508bceb"
+      "sha256": "767678f2e8034ccdfe67eff45fc3b496cc258d1ba2ecc54daec46bd3eeef0c1c"
     },
     "release/CLAIM_MATRIX.json": {
       "bytes": 5658,
@@ -200,8 +200,8 @@
       "sha256": "4f67d25dc4b2d145b1ae3f03a248c2578c1e0ec79442d3c902a2a3ee1b6a4dbd"
     },
     "release/TRANSFORMATION_MANIFEST.json": {
-      "bytes": 43785,
-      "sha256": "dc1242b36edd387b927272163b30ca95c28f341c4df137161c89049d5c46a5ab"
+      "bytes": 43821,
+      "sha256": "cbae72bbd97a7261b1698d38c74107981830b40ca80e48ab5393070096358201"
     },
     "results/aggregated/by_config_task.csv": {
       "bytes": 17179,
@@ -440,10 +440,10 @@
       "sha256": "7629c8845d9139a8332210b30dbd977695bf9a22cf52dc34a4a48ff765b8df70"
     },
     "uv.lock": {
-      "bytes": 650449,
-      "sha256": "25de14c03d8194f98db78196a6c6017c40f3799047eca73d8c857646d4cf059d"
+      "bytes": 538876,
+      "sha256": "eee1da5643270a2a2218b846d50c5d53250f0f72b6916b40f258aec11f6a0c31"
     }
   },
-  "aggregate_content_digest": "476340ff9ac20be578e3bba7802da3ef963323052832cdae6a7655aa8e49a587",
-  "aggregate_manifest_digest": "b7f3cd39b1d2cff4f11274986eae33965db378004dac96d8103772b7e4f83240"
+  "aggregate_content_digest": "cf615913801b6fdd001d82b9b808273ae794c42e684c1a91f75b8d5ee1ef1c2b",
+  "aggregate_manifest_digest": "14361be403fb37cfe2ea7b53ea776439ea8672039a5ad20b6fbcf3b710e3d74c"
 }
