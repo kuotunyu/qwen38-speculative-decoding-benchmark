@@ -50,7 +50,7 @@ generalization. The 16K/32K probe has only one constructed prompt per task.
 
 ## Reproduce the evidence analysis (CPU only)
 
-Python 3.10+ and [uv](https://docs.astral.sh/uv/) are required. No model, GPU,
+Python 3.11+ and [uv](https://docs.astral.sh/uv/) are required. No model, GPU,
 or inference server is needed to verify the committed evidence.
 
 ```bash

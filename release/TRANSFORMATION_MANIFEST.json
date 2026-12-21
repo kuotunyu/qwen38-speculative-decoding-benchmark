@@ -3,7 +3,7 @@
   "rules_version": "qwen38-publication-sanitizer-v1",
   "builder_version": "1.0.0",
   "builder_sha256": "9d27239c94787ec0f9f9316df9db22a37eee2fc8cc9bb6fc30aad93a1812528c",
-  "generated_at": "2026-08-24T06:15:00Z",
+  "generated_at": "2026-12-20T17:50:38Z",
   "source": {
     "git_sha": "768b087ca7126e9897ca2437fb4bc175a34e7a42",
     "git_tree": "937d15ab06b554b0d7342133cc917a2d16725b71"
@@ -519,14 +519,14 @@
     },
     "pyproject.toml": {
       "kind": "text",
-      "rule": "utf8_lf_normalization_v1",
+      "rule": "post_publication_dependency_maintenance_v1",
       "original": {
         "bytes": 631,
         "sha256": "7114b49ea1aa250a503fe984e9dd87781c0cda8ec51affaafc3e8526796bd809"
       },
       "public": {
         "bytes": 598,
-        "sha256": "56e2f6809362ed7264b0f2c8ab89f0c6b8990493c89472a33fcae82a74fa65b4"
+        "sha256": "0e0ae426eb63053c27d5ad3803b1d126c6a6f4f1e7fe29b616259d12e0edeb5f"
       },
       "protected_fields_verdict": "PASS"
     },
@@ -1294,17 +1294,17 @@
     },
     "uv.lock": {
       "kind": "text",
-      "rule": "utf8_lf_normalization_v1",
+      "rule": "post_publication_dependency_maintenance_v1",
       "original": {
         "bytes": 653068,
         "sha256": "e8875819142499e58c6f6c96135213fe9cd311445249ed0deb8ed3d6e92f05fe"
       },
       "public": {
-        "bytes": 650449,
-        "sha256": "25de14c03d8194f98db78196a6c6017c40f3799047eca73d8c857646d4cf059d"
+        "bytes": 538876,
+        "sha256": "eee1da5643270a2a2218b846d50c5d53250f0f72b6916b40f258aec11f6a0c31"
       },
       "protected_fields_verdict": "PASS"
     }
   },
-  "aggregate_manifest_digest": "0ecc2a74c9f5e9ca633083ff25a5590194129c0d1b971460f346eb9dfbade007"
+  "aggregate_manifest_digest": "ede2a67e1cdd379c9919ab32d2d94fde2938966861347eb292ab348e016b4725"
 }
