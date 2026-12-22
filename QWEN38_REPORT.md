@@ -247,7 +247,7 @@ context 881.713 s，合計 **6,670.129 s（1.853 h）**。因為 `--parallel 1`�
 formal requests 的可追溯執行時間；它明確排除 cold load、warm-up、config 間重啟、
 diagnostic attempts 與人工對照，所以只是整體 GPU 作業時間的下界，不是假精確總數。
 
-Canonical raw artifacts：
+Canonical raw artifacts（原始私有檔案；公開 repo 不含這些 bytes，無法重算）：
 
 | file | bytes | SHA256 |
 |---|---:|---|
@@ -255,39 +255,52 @@ Canonical raw artifacts：
 | `qwen38_bridge.jsonl` | 11,020,241 | `40d22b6ec540c4014214e147b8a48617af43ec134dc3172a9c4bb847302c46b8` |
 | `qwen38_context.jsonl` | 696,436 | `fdc1bb7c0eedd61f4bb434c29cb976d5980017332c5b21c2463b5a783487eb2a` |
 
-這三個 canonical files 現由 `configs/qwen38_canonical_sources.json` 同時鎖定 path、bytes、
-SHA256、experiment 與原始 runner commit。Formal analysis 會先驗證這些來源，再由
+公開副本已去識別並以 LF 儲存，bytes 與 SHA256 如下：
+
+| file | bytes | SHA256 |
+|---|---:|---|
+| `qwen38_core.jsonl` | 8,280,606 | `ed025612b901e44e2a2fbafc35ebf218a5c28ca7ab55cb417c3f9abba1db160b` |
+| `qwen38_bridge.jsonl` | 10,723,025 | `a7cc708ed602ba5abe93458833f91f4849611539fd8638aa7084156e22f53132` |
+| `qwen38_context.jsonl` | 684,100 | `d79fe2a7aeddb41952a8edf074c72c48fa69942b238f9a9005b5dbe2a111c416` |
+
+這三個公開副本現由 `configs/qwen38_canonical_sources.json` 同時鎖定 path、bytes、
+SHA256、experiment 與原始 runner commit（原始檔案的值另記在 `original_canonical`）。
+Formal analysis 會先驗證這些來源，再由
 frozen experiment/prompt/model/runtime manifests 重建完整 1,776-cell schedule，並逐筆重算
 config/prompt/engine/model provenance、`run_id` 與 content SHA256；多筆、少筆或篡改均直接
-reject。`.gitattributes` 另將 `results/qwen38/raw/*.jsonl` 的 checkout 明確
-固定為 CRLF，所以 Windows/Linux clone 都會重建與上表 hash 一致的
-worktree bytes，不再依賴使用者的 `core.autocrlf`。此加固沒有改寫任何
-raw 內容；`by_config_task.csv` 只新增從原有 raw 重產的
-`total_client_ms_median` 欄。
+reject。`.gitattributes` 以 `* text=auto eol=lf` 固定換行，所以 Windows/Linux clone
+都會得到與公開副本 hash 一致的 worktree bytes，不再依賴使用者的 `core.autocrlf`。
+公開副本只替換本機路徑前綴、改用精簡 JSON 序列化並統一換行，沒有改寫量測值，
+逐檔紀錄見 `release/TRANSFORMATION_MANIFEST.json`；`by_config_task.csv` 只新增從原有
+raw 重產的 `total_client_ms_median` 欄。（2026-12-22 更正：原文只列原始私有檔案的值，
+並寫 raw JSONL 的 checkout 固定為 CRLF、與該表 hash 一致。）
 
-Rejected bridge artifact：11,022,061 bytes，SHA256
-`f459ae038463e3e9918428c86c9a80b580ffc874d58f4a8b7d64bb681e2f4b00`。
+Rejected bridge artifact（原始私有檔案）：11,022,061 bytes，SHA256
+`f459ae038463e3e9918428c86c9a80b580ffc874d58f4a8b7d64bb681e2f4b00`；公開副本為
+10,724,845 bytes，SHA256 `ffccc7c2b30e7fddc13e9fdf0497cbaae138d9a7212a8ca74b6784eb873c7afa`。
 正式聚合輸出在 `results/qwen38/aggregated/`，不會改寫 legacy
 `results/aggregated/`。
 
 ## Repository / 公開邊界 checkpoint
 
-- Evidence 停在 `codex/qwen38-extension` feature branch，沒有 merge 到
-  `main`；repo 沒有 remote 或 tag，且 **Qwen3.8 extension** 沒有 Release、
-  GitHub/Hugging Face 上傳動作。Legacy Phase 0–1 曾發布 HF results dataset，repo
-  仍追蹤 `hf_publish_fix/` 勘誤 helper；兩者不可和本次 extension 的發布狀態混為一談。
+（2026-12-22 更正：本節原為發布前的 checkpoint，寫 repo 沒有 remote、tag、Release 與
+授權檔，raw 尚未去識別；以下改為公開 repo 的現況。）
+
+- **Qwen3.8 extension** 在公開 GitHub repo 的 `main`，並有 Release `v0.1.0`；沒有
+  Hugging Face 上傳。Legacy Phase 0–1 的 HF results dataset 是另外發布的，其
+  `hf_publish_fix/` 勘誤 helper 不在公開 repo；兩者不可和本次 extension 的發布狀態混為一談。
 - Git 沒有追蹤 `.gguf`、`.safetensors`、模型 `.bin`、`.env`、cache 或
   worktree scratch。Qwen3.8 權重仍只在獲准的 WSL 模型目錄。
 - 此 checkpoint 採 25 MiB/檔作為保守的「大型 Git artifact」稽核門檻；
   tracked files 沒有任何一檔超過門檻。Qwen3.8 raw JSONL 是已鎖定 hash 的
-  可重現 evidence，合計 36,058,838 bytes，最大單檔 11,020,909 bytes；
+  可重現 evidence，公開副本合計 35,221,134 bytes，最大單檔 10,724,845 bytes；
   這些不包含模型權重、cache、token、金鑰或 credential。
-- Formal/diagnostic raw 與 manifests 會忠實保留本機 WSL absolute paths，因而
-  揭露本機 home segment `/home/benchmark-user`。它不是 credential，但屬個人環境識別資訊；
-  公開發布前必須由作者明確接受此揭露，或另製不改變量測欄位與 provenance 的
-  sanitized publication copy。Canonical raw 在本 audit 內禁止改寫。
+- 公開的 formal/diagnostic raw 與 manifests 是 sanitized publication copy：本機 WSL 路徑的
+  home 前綴已換成 `/home/benchmark-user`，量測欄位與 provenance 未改；原始 canonical raw
+  不在公開 repo。
 - 第三方 artifact 授權不會自動替本專案的程式碼、文件與結果資料授權；本 repo
-  目前沒有 `LICENSE`，正式公開前需由作者選定授權或明確保留所有權利。
+  依路徑授權：程式碼為 MIT，文件與聚合結果為 CC BY 4.0，raw 模型輸出另有說明，
+  範圍見 `LICENSE_SCOPE.md`。
 
 ## 限制
 

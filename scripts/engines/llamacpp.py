@@ -2,7 +2,7 @@
 
 - server 在 WSL 內跑（CUDA），Windows 端經 localhostForwarding 以 127.0.0.1 連入
 - 統計來源：response 尾端的 timings 物件（predicted_per_second / draft_n / draft_n_accepted）
-- TTFT 由 client 端 streaming 首個內容 chunk 計時（跨引擎可比）
+- TTFT 由 client 端 streaming 首個內容 chunk 計時（LM Studio 只有 server 回報值，不可跨引擎比較）
 """
 from __future__ import annotations
 

@@ -3,7 +3,7 @@
   "rules_version": "qwen38-publication-sanitizer-v1",
   "builder_version": "1.0.0",
   "builder_sha256": "9d27239c94787ec0f9f9316df9db22a37eee2fc8cc9bb6fc30aad93a1812528c",
-  "generated_at": "2026-12-20T17:50:38Z",
+  "generated_at": "2026-12-22T07:48:01Z",
   "source": {
     "git_sha": "768b087ca7126e9897ca2437fb4bc175a34e7a42",
     "git_tree": "937d15ab06b554b0d7342133cc917a2d16725b71"
@@ -38,53 +38,53 @@
     },
     "DESIGN.md": {
       "kind": "text",
-      "rule": "utf8_lf_normalization_v1",
+      "rule": "post_publication_documentation_correction_v1",
       "original": {
         "bytes": 26414,
         "sha256": "595c39b3adcf581510814becbd049423ec201af78c6cb38acbb5bc1cba37a91b"
       },
       "public": {
-        "bytes": 26192,
-        "sha256": "1bc7cdb581903570a44564d07de82e1ccf24c4846832834c141ec47e3748b79d"
+        "bytes": 26561,
+        "sha256": "1d75d5e7787fa0497e78e82752ffe99cfd8604adaabca0dc9b54b37333d48b40"
       },
       "protected_fields_verdict": "PASS"
     },
     "EVAL_REPORT.md": {
       "kind": "text",
-      "rule": "utf8_lf_normalization_v1",
+      "rule": "post_publication_documentation_correction_v1",
       "original": {
         "bytes": 20936,
         "sha256": "52ce05e988b14033ae14975aad07cb365201b4788ef9156d186a5ae33e97ed18"
       },
       "public": {
-        "bytes": 20720,
-        "sha256": "3760b7f2ef534bcb9d9d1f49d5a9f0dacb8a32328c422c051f97d27394b8855c"
+        "bytes": 23682,
+        "sha256": "13719ea859ed1a2be06c95d678d46bd57a5208f9868d3c2161bd40bbd62de0d3"
       },
       "protected_fields_verdict": "PASS"
     },
     "QWEN38_REPORT.md": {
       "kind": "text",
-      "rule": "exact_local_home_prefix_substitution_v1",
+      "rule": "post_publication_documentation_correction_v1",
       "original": {
         "bytes": 18651,
         "sha256": "384fbe711bdb2e9a2fddf8025935a6b93da9ff7ef78091c81c3c8aedb62db114"
       },
       "public": {
-        "bytes": 18358,
-        "sha256": "c0e15db18a810691408c0e2b8bd87f3680b64cf4779cfe6ffe6e5cc18f0ef2d3"
+        "bytes": 19310,
+        "sha256": "7f80683dd097051cc4da23318c2fa6cc92b3f2045756e715d7e4d58ca7956fcc"
       },
       "protected_fields_verdict": "PASS"
     },
     "SETUP.md": {
       "kind": "text",
-      "rule": "exact_local_home_prefix_substitution_v1",
+      "rule": "post_publication_documentation_correction_v1",
       "original": {
         "bytes": 10648,
         "sha256": "22d9869d29e6f439112478917dedf905c6bf16c8dd0f42193da5a7430192c1de"
       },
       "public": {
-        "bytes": 10490,
-        "sha256": "b408a590c685782e0efc70f011edd5c1400f97e313de4e13ee54258a2ec8f896"
+        "bytes": 10593,
+        "sha256": "fd67d127765f867c45941ad39b1ba97908fdcd23f3e69e075ed47cb4526566fb"
       },
       "protected_fields_verdict": "PASS"
     },
@@ -311,14 +311,14 @@
     },
     "docs/hf_dataset_card.md": {
       "kind": "text",
-      "rule": "utf8_lf_normalization_v1",
+      "rule": "post_publication_documentation_correction_v1",
       "original": {
         "bytes": 3619,
         "sha256": "76474702ac7890936e2ace1418b5ada3cbbcfeb6934bb73c51f4ce6cfffa1232"
       },
       "public": {
-        "bytes": 3538,
-        "sha256": "65500a916cd8de0fe229d047693a208931f03490d29ced72b25199912ab71771"
+        "bytes": 3777,
+        "sha256": "2be5081f6f464d9fd27727fa1c34fdb6fc8b33e118513a7207166e61f4b7d5b3"
       },
       "protected_fields_verdict": "PASS"
     },
@@ -995,14 +995,14 @@
     },
     "scripts/engines/llamacpp.py": {
       "kind": "text",
-      "rule": "utf8_lf_normalization_v1",
+      "rule": "post_publication_documentation_correction_v1",
       "original": {
         "bytes": 15625,
         "sha256": "a4a4806117e1ec2df74975a08b3c35555097a243a4cede92c6cb4e9b99e40cfb"
       },
       "public": {
-        "bytes": 15254,
-        "sha256": "c8323e957208b0646439068191756c687ff5fa6d7ec36964ef547d489c9ab5ff"
+        "bytes": 15296,
+        "sha256": "8bd577f512d5cc46073e4b2db105ce4343d93b43f20c7bd7800698a1802667d8"
       },
       "protected_fields_verdict": "PASS"
     },
@@ -1306,5 +1306,5 @@
       "protected_fields_verdict": "PASS"
     }
   },
-  "aggregate_manifest_digest": "ede2a67e1cdd379c9919ab32d2d94fde2938966861347eb292ab348e016b4725"
+  "aggregate_manifest_digest": "5a15e60c507ed92b5647c253a26c734aad20dc5999e724b9f2730805a8d6e1a0"
 }

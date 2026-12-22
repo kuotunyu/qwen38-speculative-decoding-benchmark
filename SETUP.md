@@ -4,7 +4,7 @@
 
 - llama.cpp（llama-server）跑在 **WSL2 + CUDA**
 - LM Studio 跑在 **Windows 原生**（Phase 2）
-- benchmark runner（Python）跑在 **Windows 側**，兩引擎共用同一 client（TTFT 跨引擎可比）
+- benchmark runner（Python）跑在 **Windows 側**；TTFT 不可跨引擎比較（llama.cpp 由 client 端量測，LM Studio 只有 server 回報值）
 
 ## 1. 本次實驗的實際環境（結果復現時的參照）
 
@@ -47,7 +47,7 @@ llama-server -m Qwen3-8B-Q4_K_M.gguf \
 ```
 
 - `--spec-draft-n-max`（預設 3）／`--spec-draft-n-min`（0）／`--spec-draft-p-min`（0.00）
-- 以上三者可在 HTTP request body 以 `"speculative.n_max"` 等鍵**每請求覆寫**（本專案掃描 draft 長度即用此機制，不重啟 server）
+- 以上三者只能用 server 啟動旗標設定；HTTP request body 的 `"speculative.n_max"` 等鍵在這個 build **不生效**（見下方說明），本專案掃描 draft 長度時每個值各重啟一次 server
 - ngram 免 draft 模式：`--spec-type ngram-mod`（不需 `-md`）
 - 接受率：response `timings.draft_n` / `timings.draft_n_accepted`；server log 亦印 `draft acceptance = ...`
 

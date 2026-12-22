@@ -21,20 +21,22 @@ size_categories:
 
 **TL;DR**: 4,576 benchmark runs measuring speculative decoding speedup/acceptance rate
 across llama.cpp and LM Studio, Qwen3 (8B/14B) and Llama-3.1-8B target models, on a
-single consumer RTX 4090 (24GB). Structured tasks (code, JSON) and the draft-free
-`ngram-mod` self-speculative mode win big (up to 2.8x); open-ended tasks (creative
+single consumer RTX 4090 (24GB). Structured tasks (code, JSON) usually gain from a
+traditional draft model. The draft-free `ngram-mod` self-speculative mode reaches 2.8x
+as the median of three back-to-back runs of each prompt; on the first run only code was
+faster (1.76x), while JSON stayed at baseline (0.99x). Open-ended tasks (creative
 writing, translation) with a traditional draft model are usually a net slowdown on a
 fast 8B target. Full analysis, figures, and reproduction steps:
-see the `EVAL_REPORT.md`, `DESIGN.md`, and `PLAN.md` snapshots bundled with this
-legacy dataset. A public GitHub repository URL has not been assigned; no placeholder
-URL should be published.
+see the `docs/EVAL_REPORT.md` and `docs/PLAN.md` snapshots bundled with this
+legacy dataset. The legacy reports and a later Qwen3.8-27B study are in
+https://github.com/kuotunyu/qwen38-speculative-decoding-benchmark.
 
 ## 這是什麼
 
 在 RTX 4090（24GB，Win11+WSL2）上，用 llama.cpp 與 LM Studio 兩個推論引擎，實測投機解碼
 （speculative decoding）在 4 種任務（程式碼補全、英翻繁中、繁中創意寫作、JSON 結構化抽取）上
-的加速倍率、接受率、VRAM 增量、以及 temp=0 無損性。完整方法論、發現、與圖表見專案的
-`EVAL_REPORT.md` / `DESIGN.md` / `PLAN.md`（本 dataset 隨附這些文件的快照）。
+的加速倍率、接受率、VRAM 增量、以及 temp=0 無損性。完整方法論、發現、與圖表見本 dataset
+隨附的 `docs/EVAL_REPORT.md` / `docs/PLAN.md` 快照；`DESIGN.md` 在 GitHub repo。
 
 ## 內容
 
@@ -66,8 +68,8 @@ URL should be published.
 ## 授權與歸屬
 
 本卡的 CC-BY-4.0 僅涵蓋既有 Phase 0–1、4,576-row HF dataset（統計數據、
-聚合結果、圖表與隨附文件），不代表尚未選定 root license 的 GitHub repo，
-也不涵蓋後來的 Qwen3.8 extension。
+聚合結果、圖表與隨附文件），不代表 GitHub repo 的授權（該 repo 依路徑授權，
+見其 `LICENSE_SCOPE.md`），也不涵蓋後來的 Qwen3.8 extension。
 
 `raw/*.jsonl` 的 `content` 欄位含模型生成文字，來源模型授權各自獨立：
 - Qwen3 系列（Qwen3-8B、Qwen3-14B、Qwen3-0.6B）：Apache 2.0
