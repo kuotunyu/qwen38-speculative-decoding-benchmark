@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T17:50:38Z",
+  "generated_at": "2026-12-22T07:48:01Z",
   "source": {
     "git_sha": "768b087ca7126e9897ca2437fb4bc175a34e7a42",
     "git_tree": "937d15ab06b554b0d7342133cc917a2d16725b71"
@@ -84,16 +84,16 @@
       "sha256": "0a5418559edc63e1e18e181bf1b75a33631464a1bf67bc171f8846b543abebcb"
     },
     "DESIGN.md": {
-      "bytes": 26192,
-      "sha256": "1bc7cdb581903570a44564d07de82e1ccf24c4846832834c141ec47e3748b79d"
+      "bytes": 26561,
+      "sha256": "1d75d5e7787fa0497e78e82752ffe99cfd8604adaabca0dc9b54b37333d48b40"
     },
     "docs/crash-nmax8-backtrace.log": {
       "bytes": 4511,
       "sha256": "c38637ee7045d5ab5471df62d19e2b8d058f9a75454af4bac57cf06b01a6cd48"
     },
     "docs/hf_dataset_card.md": {
-      "bytes": 3538,
-      "sha256": "65500a916cd8de0fe229d047693a208931f03490d29ced72b25199912ab71771"
+      "bytes": 3777,
+      "sha256": "2be5081f6f464d9fd27727fa1c34fdb6fc8b33e118513a7207166e61f4b7d5b3"
     },
     "docs/llama-server-help-e3546c7.txt": {
       "bytes": 52043,
@@ -112,8 +112,8 @@
       "sha256": "b76278a36954d6c369b3c360dd2ffb908538d23c02884616964a2b65ac51b8fe"
     },
     "EVAL_REPORT.md": {
-      "bytes": 20720,
-      "sha256": "3760b7f2ef534bcb9d9d1f49d5a9f0dacb8a32328c422c051f97d27394b8855c"
+      "bytes": 23682,
+      "sha256": "13719ea859ed1a2be06c95d678d46bd57a5208f9868d3c2161bd40bbd62de0d3"
     },
     "figures/01_speedup_matrix.png": {
       "bytes": 67019,
@@ -176,8 +176,8 @@
       "sha256": "0e0ae426eb63053c27d5ad3803b1d126c6a6f4f1e7fe29b616259d12e0edeb5f"
     },
     "QWEN38_REPORT.md": {
-      "bytes": 18358,
-      "sha256": "c0e15db18a810691408c0e2b8bd87f3680b64cf4779cfe6ffe6e5cc18f0ef2d3"
+      "bytes": 19310,
+      "sha256": "7f80683dd097051cc4da23318c2fa6cc92b3f2045756e715d7e4d58ca7956fcc"
     },
     "README.md": {
       "bytes": 6476,
@@ -200,8 +200,8 @@
       "sha256": "4f67d25dc4b2d145b1ae3f03a248c2578c1e0ec79442d3c902a2a3ee1b6a4dbd"
     },
     "release/TRANSFORMATION_MANIFEST.json": {
-      "bytes": 43821,
-      "sha256": "cbae72bbd97a7261b1698d38c74107981830b40ca80e48ab5393070096358201"
+      "bytes": 43911,
+      "sha256": "b21e6f88526876294302204fb1d51c7dac1fbb6f644895205dfc50fadd840058"
     },
     "results/aggregated/by_config_task.csv": {
       "bytes": 17179,
@@ -332,8 +332,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "scripts/engines/llamacpp.py": {
-      "bytes": 15254,
-      "sha256": "c8323e957208b0646439068191756c687ff5fa6d7ec36964ef547d489c9ab5ff"
+      "bytes": 15296,
+      "sha256": "8bd577f512d5cc46073e4b2db105ce4343d93b43f20c7bd7800698a1802667d8"
     },
     "scripts/engines/lmstudio.py": {
       "bytes": 6482,
@@ -388,8 +388,8 @@
       "sha256": "a2504a8f8c6fb002966e8a9967a754c19b46992190b276a4effa574343a33059"
     },
     "SETUP.md": {
-      "bytes": 10490,
-      "sha256": "b408a590c685782e0efc70f011edd5c1400f97e313de4e13ee54258a2ec8f896"
+      "bytes": 10593,
+      "sha256": "fd67d127765f867c45941ad39b1ba97908fdcd23f3e69e075ed47cb4526566fb"
     },
     "tests/test_extension_analysis.py": {
       "bytes": 25408,
@@ -444,6 +444,6 @@
       "sha256": "eee1da5643270a2a2218b846d50c5d53250f0f72b6916b40f258aec11f6a0c31"
     }
   },
-  "aggregate_content_digest": "cf615913801b6fdd001d82b9b808273ae794c42e684c1a91f75b8d5ee1ef1c2b",
-  "aggregate_manifest_digest": "14361be403fb37cfe2ea7b53ea776439ea8672039a5ad20b6fbcf3b710e3d74c"
+  "aggregate_content_digest": "c6f3b9d76f8ba2b13e0f0704c34d8e3f64c468483dc2c96f6f0c9b20b92a01a7",
+  "aggregate_manifest_digest": "d499feb14abd4ba3a62c36dae4ee9b642e8cc44d1b5cc727ed4936958416bbe1"
 }
